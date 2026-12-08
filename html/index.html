@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Swell Lens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.58);
+        --page-soft: rgba(243, 241, 236, 0.34);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .stage {
+        width: min(720px, calc(100% - 3.5rem));
+        margin: 0 auto;
+        padding: 18vh 0 32vh;
+      }
+
+      .block {
+        min-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 3rem 0;
+      }
+
+      .block--alt {
+        background: #141416;
+        margin-inline: calc(50% - 50vw);
+        padding-inline: max(1.75rem, calc(50vw - 360px));
+        box-sizing: border-box;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .stack--loose {
+        gap: 2.75rem;
+      }
+
+      /* Section 1 — body copy */
+      .swell-body {
+        max-width: 34ch;
+        cursor: pointer;
+        --ab-sl-size: clamp(1.2rem, 2.15vw, 1.45rem);
+        --ab-sl-weight: 400;
+        --ab-sl-leading: 1.48;
+        --ab-sl-tracking: -0.01em;
+        --ab-sl-color: rgba(243, 241, 236, 0.88);
+        --ab-sl-lens: #ffffff;
+      }
+
+      /* Section 1 — display wordmark */
+      .swell-heading {
+        max-width: 10ch;
+        cursor: pointer;
+        --ab-sl-size: clamp(4.25rem, 14vw, 7.5rem);
+        --ab-sl-weight: 400;
+        --ab-sl-leading: 0.9;
+        --ab-sl-tracking: 0.08em;
+        --ab-sl-color: var(--page-fg);
+        --ab-sl-lens: #ffffff;
+      }
+
+      /* Section 2 — large wordmark */
+      .swell-headline {
+        max-width: 12ch;
+        cursor: pointer;
+        --ab-sl-size: clamp(4.5rem, 15vw, 8rem);
+        --ab-sl-weight: 400;
+        --ab-sl-leading: 0.88;
+        --ab-sl-tracking: 0.1em;
+        --ab-sl-color: var(--page-fg);
+        --ab-sl-lens: #ffffff;
+      }
+
+      /* Section 2 — supporting paragraph */
+      .swell-note {
+        max-width: 32ch;
+        cursor: pointer;
+        --ab-sl-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        --ab-sl-weight: 400;
+        --ab-sl-leading: 1.55;
+        --ab-sl-tracking: 0;
+        --ab-sl-color: var(--page-muted);
+        --ab-sl-lens: #f3f1ec;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Click · Scroll</p>
+
+    <div class="stage">
+      <section class="block">
+        <div class="stack">
+          <div class="swell-body" id="swell-body">
+            <p data-line>11:00. At the ferry window, her grandmother</p>
+            <p data-line>writes Hana's ticket out by hand, bent close,</p>
+            <p data-line>the way she has written every timetable:</p>
+            <p data-line>tonight, the last crossing, one way.</p>
+            <p data-line>Hana reads it twice.</p>
+          </div>
+          <div class="swell-heading" id="swell-heading">
+            <h1 data-line>ONE WAY</h1>
+          </div>
+        </div>
+      </section>
+
+      <section class="block block--alt">
+        <div class="stack stack--loose">
+          <div class="swell-headline" id="swell-headline">
+            <h2 data-line>LAST</h2>
+            <h2 data-line>CROSSING</h2>
+          </div>
+          <div class="swell-note" id="swell-note">
+            <p data-line>Tickets sold at the booth until dusk.</p>
+            <p data-line>One seat left on the lower deck.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="../vendor/gsap/dist/SplitText.min.js"></script>
+    <script src="./swell-lens.js"></script>
+    <script>
+      const instances = [
+        createSwellLens("#swell-body", {
+          letter: 0.038,
+          stagger: 0.42,
+          autoplay: true,
+        }),
+        createSwellLens("#swell-heading", {
+          letter: 0.06,
+          stagger: 0.2,
+          magnify: 2.1,
+          autoplay: true,
+        }),
+      ];
+
+      const inViewTargets = [
+        {
+          el: "#swell-headline",
+          options: { letter: 0.055, stagger: 0.35, magnify: 2 },
+        },
+        {
+          el: "#swell-note",
+          options: { letter: 0.036, stagger: 0.38 },
+        },
+      ];
+
+      /**
+       * Create with autoplay off, then play each root when it enters the viewport.
+       * Rearms after the block fully leaves so scrolling back plays again.
+       */
+      function playWhenInView(selector, options = {}) {
+        const root =
+          typeof selector === "string"
+            ? document.querySelector(selector)
+            : selector;
+        if (!root) return null;
+
+        const instance = createSwellLens(root, {
+          ...options,
+          autoplay: false,
+        });
+
+        let armed = true;
+        const playIfArmed = () => {
+          if (!armed) return;
+          armed = false;
+          instance.play();
+        };
+        const rearm = () => {
+          armed = true;
+          instance.reset();
+        };
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) playIfArmed();
+              else rearm();
+            }
+          },
+          { threshold: 0.35 },
+        );
+        io.observe(root);
+
+        const originalDestroy = instance.destroy;
+        instance.destroy = () => {
+          io.disconnect();
+          originalDestroy();
+        };
+
+        return instance;
+      }
+
+      for (const item of inViewTargets) {
+        const instance = playWhenInView(item.el, item.options);
+        if (instance) instances.push(instance);
+      }
+
+      window.addEventListener("beforeunload", () => {
+        instances.forEach((i) => i.destroy());
+      });
+    </script>
+  </body>
+</html>

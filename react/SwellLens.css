@@ -1,0 +1,70 @@
+/**
+ * AnimateBox.dev — Swell Lens
+ * https://animatebox.dev
+ */
+
+.ab-swell-lens {
+  --ab-sl-color: #f3f1ec;
+  --ab-sl-lens: #ffffff;
+  --ab-sl-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-sl-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  --ab-sl-leading: 1.55;
+  --ab-sl-weight: 500;
+  --ab-sl-tracking: 0.01em;
+  --baseline: 0.75em;
+
+  position: relative;
+  margin: 0;
+  color: var(--ab-sl-color);
+  font-family: var(--ab-sl-font);
+  font-size: var(--ab-sl-size);
+  font-weight: var(--ab-sl-weight);
+  letter-spacing: var(--ab-sl-tracking);
+  line-height: var(--ab-sl-leading);
+}
+
+.ab-swell-lens--lg {
+  --ab-sl-size: clamp(2.4rem, 6vw, 4.2rem);
+  --ab-sl-weight: 600;
+  --ab-sl-leading: 1.12;
+  --ab-sl-tracking: -0.02em;
+}
+
+.ab-swell-lens [data-line] {
+  position: relative;
+  display: block;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.ab-swell-lens [data-line] + [data-line] {
+  margin-top: 0.12em;
+}
+
+/* Letters wait unseen until the lens reaches them. They swell from the
+   middle of their baseline (measured in JS) and take the lens highlight
+   by as much as --lens says, from 0 to 1. */
+.ab-swell-lens .ab-swell-lens__char {
+  opacity: 0;
+  color: color-mix(
+    in srgb,
+    var(--ab-sl-lens) calc(var(--lens, 0) * 100%),
+    currentColor
+  );
+  transform-origin: 50% var(--baseline);
+  will-change: transform, opacity;
+}
+
+.ab-swell-lens__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
